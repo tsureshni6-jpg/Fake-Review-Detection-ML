@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake Review Detection</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        textarea {
+            width: 90%;
+            height: 150px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .reasons {
+            margin-top: 20px;
+            text-align: left;
+            padding: 15px;
+            background: #f8f8f8;
+            border-radius: 10px;
+        }
+
+        .risk {
+            font-size: 20px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Fake Review Detection</h1>
+
+    <p>Enter a product review below</p>
+
+    <form method="POST">
+
+        <textarea name="review"
+                  placeholder="Type your product review here..."
+                  required></textarea>
+
+        <br>
+
+        <button type="submit">Check Review</button>
+
+    </form>
+
+
+    {% if result %}
+
+        <div class="result">
+            Result: {{ result }}
+        </div>
+
+        <div class="risk">
+            Fake Risk: {{ fake_percentage }}%
+        </div>
+
+    {% endif %}
+
+
+    {% if reasons %}
+
+        <div class="reasons">
+
+            <h3>Why is this review suspicious?</h3>
+
+            {% for reason in reasons %}
+                <p>✓ {{ reason }}</p>
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
